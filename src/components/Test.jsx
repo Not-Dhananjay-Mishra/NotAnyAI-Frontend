@@ -107,7 +107,7 @@ export default function Test() {
           disabled={loading}
           className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition"
         >
-          {loading ? "Sending..." : "Send to DB"}
+          {loading ? "Sending.." : "Send to DB"}
         </button>
       </form>
 
@@ -165,3 +165,4 @@ export default function Test() {
     </div>
   );
 }
+
