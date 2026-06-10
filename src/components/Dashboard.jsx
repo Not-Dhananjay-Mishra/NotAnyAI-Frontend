@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Logo } from "./Logo";
+import { BACKEND_URL } from '../config';
 
 function Hero() {
   const send = useNavigate();
@@ -18,7 +19,7 @@ function Hero() {
   const GetUser = async () => {
     try {
       const token = sessionStorage.getItem("Authorization") || localStorage.getItem("Authorization");
-      const res = await fetch("https://notanyai-backend.onrender.com/validate", {
+      const res = await fetch(`${BACKEND_URL}/validate`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

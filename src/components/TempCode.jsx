@@ -2,13 +2,15 @@ import React, { useEffect, useRef } from 'react'
 import { useState } from 'react';
 import useWebSocket from 'react-use-websocket';
 import susLogo from '../assets/sus.svg';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from 'framer-motion';
 import Code from './Code';
 import { preBootWebContainer } from './webContainerService';
+import { BACKEND_URL } from '../config';
 
 export const TempCode = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [page, setpage] = useState("main");
   const [file, Usefile] = useState(null)
   const [query, setQuery] = useState("");
@@ -26,7 +28,7 @@ export const TempCode = () => {
     if (!token) return { status: "fail" };
 
     try {
-      const res = await fetch("https://notanyai-backend.onrender.com/validate", {
+      const res = await fetch(`${BACKEND_URL}/validate`, {
         headers: {
           "Authorization": `${token}`,
           "Content-Type": "application/json"
@@ -56,6 +58,14 @@ export const TempCode = () => {
 
     fetchUser();
   }, []);
+
+  useEffect(() => {
+    if (location.state?.query) {
+      console.log("Automatically starting SiteCraft with query:", location.state.query);
+      setQuery(location.state.query);
+      setpage("code");
+    }
+  }, [location]);
   const handlequickgen = () => {
     setpage("code");
   }

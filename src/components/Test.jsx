@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { BACKEND_URL } from '../config';
 
 export default function Test() {
   // Separate states for SendToDB
@@ -21,7 +22,7 @@ export default function Test() {
     setResponse(null);
 
     try {
-      const res = await fetch(`https://notanyai-backend.onrender.com/api/rag/${endpoint}`, {
+      const res = await fetch(`${BACKEND_URL}/api/rag/${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

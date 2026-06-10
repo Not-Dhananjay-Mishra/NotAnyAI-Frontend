@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { BACKEND_URL } from '../config';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -11,7 +12,7 @@ const Login = () => {
 
   // Call backend login
   const LoginAPI = async (formData) => {
-    const res = await fetch("https://notanyai-backend.onrender.com/login", {
+    const res = await fetch(`${BACKEND_URL}/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -46,7 +47,7 @@ const Login = () => {
 
   const handleGoogleLogin = () => {
     // ✅ Redirects to backend Google login (cookie will be set after callback)
-    window.location.href = "https://notanyai-backend.onrender.com/google/login";
+    window.location.href = `${BACKEND_URL}/google/login`;
   };
 
   return (

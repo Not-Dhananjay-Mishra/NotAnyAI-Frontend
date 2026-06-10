@@ -5,6 +5,7 @@ import susLogo from '../assets/sus.svg';
 import { useNavigate } from "react-router-dom";
 import { motion } from 'framer-motion';
 import { WebContainer } from "@webcontainer/api";
+import { BACKEND_URL, WSS_URL } from '../config';
 
 import {
     SandpackProvider,
@@ -66,7 +67,7 @@ const TempCodeChat = ({ queryHome }) => {
     const [qhome, Useqhome] = useState(queryHome ?? "")
     const [limit, setlimit] = useState(0);
     const messagesEndRef = useRef(null);
-    const { sendJsonMessage, lastJsonMessage, readyState } = useWebSocket(`wss://notanyai-backend.onrender.com/wss/chat?token=${token}`);
+    const { sendJsonMessage, lastJsonMessage, readyState } = useWebSocket(`${WSS_URL}/wss/chat?token=${token}`);
 
     const GetUser = async () => {
         console.log("1")
@@ -74,7 +75,7 @@ const TempCodeChat = ({ queryHome }) => {
         if (!token) return { status: "fail" };
 
         try {
-            const res = await fetch("https://notanyai-backend.onrender.com/validate", {
+            const res = await fetch(`${BACKEND_URL}/validate`, {
                 headers: {
                     "Authorization": `${token}`,
                     "Content-Type": "application/json"
